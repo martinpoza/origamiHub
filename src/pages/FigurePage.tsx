@@ -31,14 +31,14 @@ export function FigurePage() {
     <>
       <title>{`${f.name} — Origami`}</title>
       <section className="wrap grid items-center gap-x-16 gap-y-10 pt-6 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:pb-16">
-        <div className="relative aspect-square w-full bg-plate lg:order-2 lg:col-span-7">
+        <div className="relative aspect-square w-full bg-plate/85 lg:order-2 lg:col-span-7">
           <CreasePattern figure={f} className="absolute inset-[6%] text-sand/15" />
           <Portrait figure={f} className="settle absolute inset-0 m-auto w-[76%]" />
           <span lang="ja" className="tategaki absolute left-5 top-6 text-xl text-ash lg:left-8 lg:top-9 lg:text-2xl">{f.kanji}</span>
         </div>
         <div className="lg:col-span-5">
           <p className="text-sm text-ash"><Link to="/#collection" className="hover:text-paper">Collection</Link>, no. {numberOf(f)}</p>
-          <h1 className="mt-4 text-5xl leading-[1.05] tracking-[-0.015em] lg:text-7xl">{f.name}</h1>
+          <h1 className="mt-4 text-[clamp(2rem,11vw,3rem)] leading-[1.05] tracking-[-0.015em] lg:text-7xl">{f.name}</h1>
           <p className="mt-3 font-serif text-lg text-sand">{f.reading}</p>
           <p className="mt-7 max-w-[52ch] text-[1.05rem] leading-relaxed text-paper/90">{f.intro}</p>
           <dl className="mt-9 border-t border-rule text-[0.95rem]">

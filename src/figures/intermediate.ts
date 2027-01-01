@@ -169,17 +169,6 @@ export const intermediate: FigureDef[] = [
     },
   },
   {
-    id: 'samurai-helmet', name: 'Samurai Helmet', kanji: '兜', reading: 'kabuto',
-    categories: ['Traditional Japanese Origami', 'Objects & Decorations'], difficulty: 'Intermediate', minutes: 8,
-    paper: { size: '15 × 15 cm', sheets: 1, note: 'Use a 50 cm square of newspaper for one you can wear' },
-    tone: ['#8a5a48', '#dccaa6'], added: '2026-10-04',
-    intro: 'Folded every May for Children’s Day, the kabuto wishes a child courage and good health.',
-    build(s) {
-      s.paper('diamond');
-      helmet(s);
-    },
-  },
-  {
     id: 'goldfish', name: 'Goldfish', kanji: '金魚', reading: 'kingyo',
     categories: ['Animals'], difficulty: 'Intermediate', minutes: 10,
     paper: { size: '15 × 15 cm', sheets: 1, note: 'Red, orange or gold' },
@@ -215,21 +204,6 @@ export const intermediate: FigureDef[] = [
       s.step('Reach inside the top flap, take its two hidden corners and pull them outward and down. Flatten into a boat shape.', (q) => pull(q, 1), 'Each corner slides out until its edge lies along the middle of the model.');
       s.step('Do the same with the lower flap. This is the windmill base.', (q) => pull(q, -1));
       s.step('Fold the upper right blade up, and the lower left blade down.', (q) => q.valley(through(0, 0, 45), [0.9, 0.04], { grab: { at: [0.9, 0.04] } }).valley(through(0, 0, 45), [-0.9, -0.04], { grab: { at: [-0.9, -0.04] } }));
-    },
-  },
-  {
-    id: 'traditional-cup', name: 'Traditional Cup', kanji: 'コップ', reading: 'koppu',
-    categories: ['Objects & Decorations', 'Traditional Japanese Origami'], difficulty: 'Beginner', minutes: 3,
-    paper: { size: '20 × 20 cm', sheets: 1, note: 'Clean, uncoated paper if you mean to drink from it' },
-    tone: ['#9aa49a', '#efeadb'], added: '2026-12-14',
-    intro: 'Five folds and it holds water. Pure function, and one of the oldest useful folds there is.',
-    build(s) {
-      s.paper('diamond');
-      s.step('Fold the bottom corner up to the top corner.', (q) => q.valley(H, [0, -1]));
-      s.step('Fold the right corner across to the left edge, so the new top edge runs level.', (q) => q.bring([1, 0], [1 - Math.SQRT2, 2 - Math.SQRT2]));
-      s.step('Fold the left corner across to the right in the same way.', (q) => q.bring([-1, 0], [Math.SQRT2 - 1, 2 - Math.SQRT2]), 'The tip should land exactly on the opposite corner of the cup.');
-      s.step('Fold the front top flap down and tuck it into the pocket.', (q) => q.valley(horizontal(2 - Math.SQRT2), [0, 1], { grab: { at: [0.01, 0.95] }, place: { below: { paper: [-0.8, -0.05] } } }));
-      s.step('Fold the other flap down behind, then open the cup.', (q) => q.mountain(horizontal(2 - Math.SQRT2), [0, 1], { grab: { at: [0.01, 0.95], layer: -1 } }));
     },
   },
 ];

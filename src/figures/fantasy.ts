@@ -13,39 +13,6 @@ const NOTE = 'The folds are exact. Spread pleats and the final assembly curve in
 
 const all: FigureDef[] = [
   {
-    id: 'angel-wings', name: 'Angel Wings', kanji: '翼', reading: 'tsubasa',
-    categories: ['Angels & Fantasy', 'Objects & Decorations'], difficulty: 'Beginner', minutes: 10,
-    paper: { size: '15 × 15 cm', sheets: 2, note: 'Two identical squares, white or pearl' },
-    tone: IVORY, added: '2026-12-20',
-    intro: 'Two squares, folded corner to corner and pleated. Because a triangle grows from nothing to its full height, every feather is a little longer than the last.',
-    build(s) {
-      wingPiece(s, 'Begin with the plain side up. Fold the upper left corner down to the lower right corner.', 'Pinch the lower end tightly and let the other end open. The short pleats fall, the long ones rise. Make two.', wing(-38, 82));
-      s.step('Turn one wing over so the two mirror each other, and join them where they are pinched with a little glue or thread.', (q) => {
-        q.mark({ kind: 'push', at: [0.02, -0.06], dir: [-1, 0] });
-        assemble(q, { model: mirrored(-38, 82), x: -0.03 }, { model: wing(-38, 82), x: 0.03 });
-      });
-    },
-  },
-  {
-    id: 'winged-heart', name: 'Winged Heart', kanji: '翼の心', reading: 'tsubasa no kokoro',
-    categories: ['Angels & Fantasy', 'Objects & Decorations'], difficulty: 'Beginner', minutes: 15,
-    paper: { size: '10 × 10 cm', sheets: 3, note: 'One red sheet for the heart, two pale sheets for the wings' },
-    tone: ['#a5483f', '#eadfd0'], sheets: layers(IVORY, IVORY, ['#a5483f', '#eadfd0']), added: '2026-12-21',
-    intro: 'A heart that has decided to leave. Tuck a message behind it, and hang it from a thread.',
-    build(s) {
-      wingPiece(s, 'For a wing, place the plain side up and fold the upper left corner down to the lower right corner.', 'Pinch the lower end and spread the feathers. Make two.', wing(-12, 68));
-      s.paper('diamond');
-      s.step('For the heart, fold and unfold both diagonals, then fold the top corner to the centre.', (q) => q.precrease(V, [1, 0]).precrease(H, [0, -1]).bring([0, 1], [0, 0]));
-      s.step('Fold the bottom corner up to the top edge.', (q) => q.bring([0, -1], [0, 0.5]));
-      s.step('Fold both halves of the lower edge up along the centre line.', (q) => q.valley(through(0, -0.25, 45), [1, 0]).valley(through(0, -0.25, 135), [-1, 0]));
-      s.step('Turn over, blunt the two top points and the outer corners, and turn back.', (q) => q.turnOver()
-        .valley(horizontal(0.67), [0.25, 0.75], { grab: { at: [0.25, 0.71] } }).valley(horizontal(0.67), [-0.25, 0.75], { grab: { at: [-0.25, 0.71] } })
-        .valley(vertical(0.575), [0.62, 0.375]).valley(vertical(-0.575), [-0.62, 0.375]).turnOver());
-      s.step('Glue the pinched ends of the wings behind the shoulders of the heart.', (q) => assemble(q,
-        { model: mirrored(-12, 68), x: -0.3, y: 0.2, k: 1.15 }, { model: wing(-12, 68), x: 0.3, y: 0.2, k: 1.15 }, { model: q.model, k: 0.95 }));
-    },
-  },
-  {
     id: 'pilgrim', name: 'Pilgrim', kanji: '巡礼', reading: 'junrei',
     categories: ['People'], difficulty: 'Beginner', minutes: 15,
     paper: { size: '15 × 15 cm and 10 × 10 cm', sheets: 3, note: 'Earth-coloured paper for the cloak, straw for the hat, brown for the staff' },
@@ -72,11 +39,11 @@ const all: FigureDef[] = [
     tone: IVORY, sheets: layers(['#ddd6c6', '#f6f1e6'], ['#ddd6c6', '#f6f1e6'], ['#d3cab7', '#f7f2e8'], ['#b6935a', '#eadcb8']), added: '2026-12-23',
     intro: 'Head bowed, wings half raised. Four sheets, each folded only a little, and a figure made entirely of folds.',
     build(s) {
-      wingPiece(s, 'For a wing, place the plain side up and fold the upper left corner down to the lower right corner.', 'Pinch the lower end and spread the feathers. Make two.', wing(-52, 72));
+      wingPiece(s, 'For a wing, place the plain side up and fold the upper left corner down to the lower right corner.', 'Pinch the lower end and spread the feathers. Make two.', wing(-52, 72, 16), 'wing', wing(-52, 72, 16, 0.11));
       gown(s, 'For the gown, plain side up, fold and unfold the vertical diagonal.', 27);
       head(s, 'For the head, take the smallest sheet, plain side up, and crease the vertical diagonal.');
       s.step('Lay the wings down with their pinched ends together, set the gown over them and the head on its point.', (q) => assemble(q,
-        { model: mirrored(-52, 72), x: -0.06, y: 0.5, k: 1.12 }, { model: wing(-52, 72), x: 0.06, y: 0.5, k: 1.12 },
+        { model: mirrored(-52, 72, 16, 0.11), x: -0.06, y: 0.5, k: 1.12 }, { model: wing(-52, 72, 16, 0.11), x: 0.06, y: 0.5, k: 1.12 },
         { model: q.recall('gown'), k: 1.05 }, { model: q.recall('head'), y: 1.12, k: 0.36 }));
     },
   },
@@ -236,14 +203,14 @@ const all: FigureDef[] = [
     build(s) {
       const halo = fan({ n: 48, from: 0, to: 360, inner: 0.12, hem: 0.1 });
       fanPiece(s, 'For the halo, take a strip, coloured side up, and fold a narrow hem up along one long edge.', 'Open the pleats all the way round and join the two ends into a disc. Use a strip several times longer than it is wide.', halo, 'halo');
-      wingPiece(s, 'For a wing, fold the upper left corner of a square down to the lower right corner.', 'Pinch the lower end and spread the feathers. Make six: two large, two medium, two small.', wing(8, 78));
+      wingPiece(s, 'For a wing, fold the upper left corner of a square down to the lower right corner.', 'Pinch the lower end and spread the feathers. Make six: two large, two medium, two small.', wing(8, 78, 14), 'wing', wing(8, 78, 14, 0.11));
       gown(s, 'For the gown, plain side up, fold and unfold the vertical diagonal.', 20);
       head(s, 'For the head, take the smallest sheet, plain side up, and crease the vertical diagonal.');
       s.step('Build it up from the back: halo, upper wings, middle wings, lower wings, gown, head.', (q) => assemble(q,
         { model: halo, y: 1.02, k: 0.72 },
-        { model: mirrored(8, 78), x: -0.05, y: 0.5, k: 1.45 }, { model: wing(8, 78), x: 0.05, y: 0.5, k: 1.45 },
-        { model: mirrored(8, 78), x: -0.05, y: 0.45, k: 1.25, deg: 45 }, { model: wing(8, 78), x: 0.05, y: 0.45, k: 1.25, deg: -45 },
-        { model: mirrored(8, 78), x: -0.05, y: 0.35, k: 1.2, deg: 100 }, { model: wing(8, 78), x: 0.05, y: 0.35, k: 1.2, deg: -100 },
+        { model: mirrored(8, 78, 14, 0.11), x: -0.05, y: 0.5, k: 1.45 }, { model: wing(8, 78, 14, 0.11), x: 0.05, y: 0.5, k: 1.45 },
+        { model: mirrored(8, 78, 14, 0.11), x: -0.05, y: 0.45, k: 1.25, deg: 45 }, { model: wing(8, 78, 14, 0.11), x: 0.05, y: 0.45, k: 1.25, deg: -45 },
+        { model: mirrored(8, 78, 14, 0.11), x: -0.05, y: 0.35, k: 1.2, deg: 100 }, { model: wing(8, 78, 14, 0.11), x: 0.05, y: 0.35, k: 1.2, deg: -100 },
         { model: q.recall('gown'), y: -0.05, k: 1 }, { model: q.recall('head'), y: 1.02, k: 0.29 }));
     },
   },

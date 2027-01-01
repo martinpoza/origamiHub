@@ -1,6 +1,6 @@
 # Origami: The Art of Folding
 
-A digital origami library that runs on your own computer. Browse 39 paper figures, from cranes and flowers to angels, dancers and a unicorn, open one, and follow an illustrated tutorial, one fold at a time.
+A digital origami library that runs on your own computer. Browse 54 paper figures, from cranes and flowers to angels, dancers, a dragon and Icarus, open one, and follow an illustrated tutorial, one fold at a time.
 
 ## Start
 
@@ -25,6 +25,7 @@ Then open <http://localhost:5757>. On Windows you can double-click `start-origam
 - **Collection**: search by name (English or Japanese reading), filter by category and difficulty, sort. Filters live in the address, so they can be bookmarked.
 - **Tutorials**: move with the buttons, the numbers, or the left and right arrow keys. *Watch the fold* animates the current step. *Full screen* leaves only the instructions. *Restart* returns to step one.
 - **Symbols**: explains the lines and arrows. Rest the pointer on an example (or tap it) to see the fold in 3D.
+- **Scenery**: a flock of paper cranes over folded hills. It follows the pointer, and scrolling travels through it. It pauses when the tab is hidden.
 - **Favorites**: your favorites, tutorials in progress, completed and recently viewed figures.
 
 Favorites and progress are stored in the browser's `localStorage`, under the address `localhost:5757`. Clearing the browser's site data erases them.
@@ -46,7 +47,7 @@ Stages that curve or stand up in space (spread pleats, assembled figures, the sh
 ```
 src/
   engine/       geometry, folding, 3D posing, tutorial language, SVG renderer
-  figures/      the 39 figures: text, metadata and folding sequences
+  figures/      the 54 figures: text, metadata and folding sequences
   components/   cards, tutorial reader, collection, legend, page shell
   pages/        home, figure, favorites, symbols, not found
   lib/          saved progress and figure helpers

@@ -37,7 +37,7 @@ function Hero() {
 function Featured() {
   const f = figures[Math.floor(Date.now() / WEEK) % figures.length];
   return (
-    <section aria-labelledby="featured" className="mt-28 bg-plate lg:mt-40">
+    <section aria-labelledby="featured" className="mt-28 bg-plate/85 lg:mt-40">
       <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-12 lg:py-24">
         <Link to={`/figure/${f.id}`} className="group relative block aspect-square lg:col-span-7" aria-label={`Open ${f.name}`}>
           <CreasePattern figure={f} className="absolute inset-0 text-sand/20 transition-opacity duration-1000 group-hover:opacity-60" />

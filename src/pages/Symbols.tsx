@@ -10,7 +10,7 @@ export const Symbols = () => (
     <div className="mt-16"><Legend /></div>
     <div className="mt-20 grid gap-x-16 gap-y-8 border-t border-rule pt-10 md:grid-cols-2">
       <p className="max-w-[52ch]">The pale side of the paper is its plain back; the sand-coloured side is the patterned front. Whatever is drawn in red is the fold you are about to make.</p>
-      <p className="max-w-[52ch]">If a step is unclear, press <em className="not-italic text-sand">Watch the fold</em> beneath the diagram. New to folding? Begin with the <Link className="link-rule text-sand" to="/figure/origami-heart">heart</Link> or the <Link className="link-rule text-sand" to="/figure/traditional-cup">cup</Link>.</p>
+      <p className="max-w-[52ch]">If a step is unclear, press <em className="not-italic text-sand">Watch the fold</em> beneath the diagram. New to folding? Begin with the <Link className="link-rule text-sand" to="/figure/paper-boat">boat</Link> or the <Link className="link-rule text-sand" to="/figure/tulip">tulip</Link>.</p>
     </div>
   </div>
 );

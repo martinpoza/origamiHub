@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Scenery } from './Scenery';
 import { findFigure } from '../figures';
 import { useJournal } from '../lib/store';
 
@@ -13,6 +14,7 @@ export function Shell() {
   }, [hash, pathname, key]);
   return (
     <>
+      <Scenery />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-plate-2 focus:px-4 focus:py-2">Skip to content</a>
       <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur-sm">
         <div className="wrap flex h-18 items-center justify-between gap-4">

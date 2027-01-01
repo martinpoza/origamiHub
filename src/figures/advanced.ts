@@ -2,16 +2,9 @@ import { type M, type P, apply, compose, det, reflection, rotation } from '../en
 import { type Facet, type Model } from '../engine/fold';
 import { pose } from '../engine/pose';
 import { arrange, type Studio, H, V, horizontal, through, vertical } from '../engine/studio';
-import { birdBase, blossom, drawing, narrow, preliminaryBase, spindle, waterbombBase } from './bases';
+import { birdBase, drawing, narrow, preliminaryBase, spindle } from './bases';
 import { helmet } from './intermediate';
 import type { FigureDef } from './types';
-
-/** neck and tail for everything descended from the bird base */
-const neckAndTail = (s: Studio, neck: number, tail: number, at = -0.36) => {
-  s.step('Inside-reverse-fold the right-hand point upward between the layers for the neck.', (q) => q.reverse(through(0, at, neck), [0.05, -0.8], { grab: { at: [0.03, -0.7] } }), 'Mark the line by folding the point up and down once before reversing it.');
-  s.step('Inside-reverse-fold the left-hand point for the tail.', (q) => q.reverse(through(0, at, tail), [-0.05, -0.8], { grab: { at: [-0.03, -0.7] } }));
-};
-const wingHinge = (y: number): [[P, P], [P, P]] => [[[1, y], [-1, y]], [[-1, y], [1, y]]];
 
 /** the flat square twist at the heart of a Kawasaki-style rose, computed facet by facet */
 const squareTwist = (c: number): Model => {
@@ -51,22 +44,6 @@ const spiralRose = (turns: number, petals: number, k = 1): Model => {
 };
 
 export const advanced: FigureDef[] = [
-  {
-    id: 'dragon', name: 'Dragon', kanji: '龍', reading: 'ryū',
-    categories: ['Advanced Creations', 'Angels & Fantasy', 'Animals'], difficulty: 'Advanced', minutes: 35,
-    paper: { size: '20 × 20 cm or larger', sheets: 1, note: 'Thin, strong paper; the neck is many layers thick' },
-    tone: ['#5f7365', '#d9d6c2'], added: '2026-10-16',
-    intro: 'The eastern dragon brings rain rather than fire. A bird base stretched to its limit gives a serpentine neck, a barbed tail and ribbed wings.',
-    build(s) {
-      s.paper('diamond');
-      preliminaryBase(s); birdBase(s); narrow(s);
-      neckAndTail(s, -37, 218);
-      s.step('Push the neck back over itself about halfway along, so it bends upright.', (q) => q.crook([0.61, -0.19], 16, 0.36, 82, 'outside'), 'Spread the neck layers and turn the end of it over the outside.');
-      s.step('Wrap the tip over the outside once more for the head.', (q) => q.crook([0.33, 0.06], 82, 0.14, 0, 'outside'));
-      s.step('Bend the tail upward in the same way.', (q) => q.crook([-0.61, -0.19], 166, 0.3, 112, 'outside'));
-      wings(s);
-    },
-  },
   {
     id: 'rose', name: 'Rose', kanji: '薔薇', reading: 'bara',
     categories: ['Flowers & Plants', 'Advanced Creations'], difficulty: 'Advanced', minutes: 20,
@@ -258,37 +235,4 @@ export const advanced: FigureDef[] = [
       });
     },
   },
-  {
-    id: 'complex-crane', name: 'Complex Crane', kanji: '舞鶴', reading: 'maizuru',
-    categories: ['Birds', 'Advanced Creations'], difficulty: 'Advanced', minutes: 30,
-    paper: { size: '20 × 20 cm or larger', sheets: 1, note: 'Thin washi; the wings are pleated through several layers' },
-    tone: ['#e6e0d2', '#f7f3ea'], added: '2026-11-18',
-    intro: 'Maizuru, the dancing crane. The familiar bird with a bowed neck and wings pleated into rows of feathers.',
-    build(s) {
-      s.paper('diamond');
-      preliminaryBase(s); birdBase(s); narrow(s);
-      neckAndTail(s, -20, 200);
-      s.step('Push the upper part of the neck over in a second bend, so the head is bowed.', (q) => q.crook([0.41, 0.13], 50, 0.3, 12));
-      s.step('Reverse the very tip once more for the beak.', (q) => q.crook([0.51, -0.04], 12, 0.1, -65));
-      wings(s);
-    },
-  },
 ];
-
-/** pleated wings, then the lifted finish */
-function wings(s: Studio) {
-  s.step('Pleat the front wing: fold it down, then fold it back up a little above the first line.', (q) => q
-    .valley(horizontal(0.1), [0, 0.3], { grab: { at: [0.005, 0.3] } })
-    .valley(horizontal(0.03), [0, -0.2], { grab: { upper: { at: [0.004, -0.1], layer: 1 } } }), 'Each pleat reads as a row of feathers.');
-  s.step('Turn over and pleat the other wing to match.', (q) => q.turnOver()
-    .valley(horizontal(0.1), [0, 0.3], { grab: { at: [0.005, 0.3] } })
-    .valley(horizontal(0.03), [0, -0.2], { grab: { upper: { at: [0.004, -0.1], layer: 1 } } }));
-  s.step('Turn back, lift the wings away from the body and shape the curves with your fingers.', (q) => {
-    q.turnOver(); q.keep('flat'); q.mark({ kind: 'arrow', from: [0.02, 0.14], to: [0.34, 0.3], style: 'pull' }, { kind: 'arrow', from: [-0.02, 0.14], to: [-0.34, 0.3], style: 'pull' });
-    const [a, b] = wingHinge(-0.03);
-    q.become(pose(q.model, [
-      { line: a, toward: [0, 0.3], grab: [{ at: [0.005, 0.0] }], deg: -74 }, { line: b, toward: [0, 0.3], grab: [{ at: [0.005, 0.0], layer: -1 }], deg: -74 },
-    ], { yaw: 26, pitch: 40 }));
-  });
-}
-export { blossom, waterbombBase };

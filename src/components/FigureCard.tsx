@@ -26,7 +26,7 @@ export function FigureCard({ figure }: { figure: FigureDef }) {
   const steps = stepsOf(figure);
   return (
     <article ref={ref} className="group relative">
-      <div className="relative aspect-[4/5] overflow-hidden bg-plate transition-colors duration-700 group-hover:bg-plate-2">
+      <div className="relative aspect-[4/5] overflow-hidden bg-plate/85 transition-colors duration-700 group-hover:bg-plate-2/90">
         {near && (
           <>
             <CreasePattern figure={figure} className="absolute inset-0 m-auto w-[86%] scale-95 text-sand/40 opacity-0 transition duration-1000 ease-fold group-hover:scale-100 group-hover:opacity-100" />

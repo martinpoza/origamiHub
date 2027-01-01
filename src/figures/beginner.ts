@@ -1,7 +1,7 @@
 import { type P, between } from '../engine/geometry';
 import { pick } from '../engine/fold';
 import { pose } from '../engine/pose';
-import { arrange, H, V, horizontal, through, vertical } from '../engine/studio';
+import { arrange, H, V, horizontal, through } from '../engine/studio';
 import { solid, waterbombBase, T } from './bases';
 import type { FigureDef } from './types';
 
@@ -88,25 +88,6 @@ export const beginner: FigureDef[] = [
     },
   },
   {
-    id: 'origami-heart', name: 'Origami Heart', kanji: '心', reading: 'kokoro',
-    categories: ['Objects & Decorations'], difficulty: 'Beginner', minutes: 4,
-    paper: { size: '10 × 10 cm', sheets: 1, note: 'Coloured on one side' },
-    tone: ['#a8574b', '#eadfd0'], added: '2026-09-06',
-    intro: 'A flat heart that slips easily into a letter. Everything depends on the centre line, so take your time with the first two creases.',
-    build(s) {
-      s.paper('diamond');
-      s.step('With the plain side up, fold and unfold both diagonals.', (q) => q.precrease(V, [1, 0]).precrease(H, [0, -1]));
-      s.step('Fold the top corner down to the centre.', (q) => q.bring([0, 1], [0, 0]));
-      s.step('Fold the bottom corner up to meet the top edge.', (q) => q.bring([0, -1], [0, 0.5]));
-      s.step('Fold the right half of the lower edge up so that it lies along the centre line.', (q) => q.valley(through(0, -0.25, 45), [1, 0]));
-      s.step('Do the same on the left.', (q) => q.valley(through(0, -0.25, 135), [-1, 0]), 'The two halves should meet without overlapping.');
-      s.step('Turn over. Fold the two top points down and the outer corners in, just a little, to round the shape.', (q) => q.turnOver()
-        .valley(horizontal(0.67), [0.25, 0.75], { grab: { at: [0.25, 0.71] } }).valley(horizontal(0.67), [-0.25, 0.75], { grab: { at: [-0.25, 0.71] } })
-        .valley(vertical(0.575), [0.62, 0.375]).valley(vertical(-0.575), [-0.62, 0.375]));
-      s.step('Turn back to the front.', (q) => q.turnOver());
-    },
-  },
-  {
     id: 'tulip', name: 'Tulip', kanji: '鬱金香', reading: 'chūrippu',
     categories: ['Flowers & Plants'], difficulty: 'Beginner', minutes: 7,
     paper: { size: '12 × 12 cm', sheets: 2, note: 'One sheet for the flower, one green sheet for the stem' },
@@ -164,22 +145,6 @@ export const beginner: FigureDef[] = [
       s.step('Fold the right-hand corner back until it touches the edges of the flaps.', (q) => q.bring([1, 0], [T, 0]));
       s.step('Fold the whole model in half, the lower half going behind.', (q) => q.mountain(H, [0, -0.3]));
       s.step('Push the tail point up between the layers.', (q) => q.reverse(through(-0.32, 0, 116), [-0.9, 0.02]));
-    },
-  },
-  {
-    id: 'penguin', name: 'Penguin', kanji: '企鵝', reading: 'pengin',
-    categories: ['Birds', 'Animals'], difficulty: 'Beginner', minutes: 6,
-    paper: { size: '15 × 15 cm', sheets: 1, note: 'Black on one side, white on the other' },
-    tone: ['#3f4246', '#efeae0'], added: '2026-11-28',
-    intro: 'Dark coat, pale front, all from one square: the two sides of the sheet are the whole costume.',
-    build(s) {
-      s.paper('diamond', true);
-      s.step('Dark side up, fold and unfold the vertical diagonal.', (q) => q.precrease(V, [1, 0]));
-      s.step('Fold the left and right corners in, part of the way to the centre.', (q) => q.valley(through(0, 1, -66), [1, 0]).valley(through(0, 1, -114), [-1, 0]));
-      s.step('Fold the edges of both flaps back out to form the wings.', (q) => q.valley(through(0, 1, -75), [0.08, -0.3], { grab: { at: [0.1, -0.2] } }).valley(through(0, 1, -105), [-0.08, -0.3], { grab: { at: [-0.1, -0.2] } }));
-      s.step('Fold the bottom corner up behind.', (q) => q.mountain(horizontal(-0.55), [0, -1]));
-      s.step('Fold the whole model in half behind, right side under left.', (q) => q.mountain(V, [0.4, 0]));
-      s.step('Push the top point down between the layers so that it pokes out in front as a beak.', (q) => q.reverse(through(0, 0.7, 140), [-0.01, 0.95]), 'Fold the tip over and back first to mark the line, then open the layers and push it through.');
     },
   },
 ];

@@ -2,10 +2,11 @@ import { Studio } from '../engine/studio';
 import { beginner } from './beginner';
 import { advanced } from './advanced';
 import { fantasy } from './fantasy';
+import { gallery } from './gallery';
 import { intermediate } from './intermediate';
 import type { FigureDef, Folded } from './types';
 
-export const figures: FigureDef[] = [...beginner, ...fantasy, ...intermediate, ...advanced];
+export const figures: FigureDef[] = [...gallery, ...fantasy, ...beginner, ...intermediate, ...advanced];
 
 const cache = new Map<string, Folded>();
 /** folds a figure once and remembers every stage */

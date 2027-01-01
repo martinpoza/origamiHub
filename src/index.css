@@ -21,7 +21,7 @@
 
 @layer base {
   html { background: var(--color-ink); scrollbar-color: #3a352f var(--color-ink); }
-  body { @apply bg-ink font-sans text-paper antialiased; font-size: 1rem; line-height: 1.65; }
+  body { @apply font-sans text-paper antialiased; font-size: 1rem; line-height: 1.65; }
   h1, h2, h3 { @apply font-serif font-normal; text-wrap: balance; }
   p { text-wrap: pretty; }
   button, select, [role='button'] { cursor: pointer; }
