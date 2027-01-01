@@ -1,0 +1,33 @@
+{
+  "name": "origami-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A digital origami library: explore figures and learn to fold them, one step at a time.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "test": "tsx scripts/verify-figures.ts"
+  },
+  "dependencies": {
+    "@fontsource/shippori-mincho": "^6.0.1",
+    "@fontsource/zen-kaku-gothic-new": "^6.0.1",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

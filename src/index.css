@@ -1,0 +1,50 @@
+@import '@fontsource/shippori-mincho/400.css';
+@import '@fontsource/shippori-mincho/500.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-400.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-500.css';
+@import '@fontsource/zen-kaku-gothic-new/latin-ext-400.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #100f0e;
+  --color-plate: #181614;
+  --color-plate-2: #201d1a;
+  --color-rule: #2e2a26;
+  --color-paper: #ece5d8;
+  --color-ash: #a59b8c;
+  --color-sand: #c8ad7f;
+  --color-shu: #c2603f;
+  --font-serif: 'Shippori Mincho', 'Yu Mincho', serif;
+  --font-sans: 'Zen Kaku Gothic New', 'Yu Gothic UI', 'Segoe UI', sans-serif;
+  --ease-fold: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { background: var(--color-ink); scrollbar-color: #3a352f var(--color-ink); }
+  body { @apply bg-ink font-sans text-paper antialiased; font-size: 1rem; line-height: 1.65; }
+  h1, h2, h3 { @apply font-serif font-normal; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select, [role='button'] { cursor: pointer; }
+  ::selection { background: var(--color-sand); color: var(--color-ink); }
+  :focus-visible { outline: 1.5px solid var(--color-sand); outline-offset: 4px; }
+  input::placeholder { color: var(--color-ash); opacity: 1; }
+  select option { background: var(--color-plate-2); color: var(--color-paper); }
+}
+
+@utility wrap { width: min(100% - 2.5rem, 84rem); margin-inline: auto; }
+@utility tategaki { writing-mode: vertical-rl; font-family: var(--font-serif); letter-spacing: 0.3em; }
+@utility link-rule {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease-fold), color 0.3s;
+  padding-bottom: 0.2em;
+  &:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
+
+@keyframes settle { from { opacity: 0; transform: translateY(14px); } }
+@keyframes appear { from { opacity: 0; } }
+@utility settle { animation: settle 0.9s var(--ease-fold) backwards; }
+@utility appear { animation: appear 0.45s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
