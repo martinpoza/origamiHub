@@ -71,28 +71,6 @@ const all: FigureDef[] = [
     },
   },
   {
-    id: 'mount-fuji', name: 'Mount Fuji', kanji: '富士山', reading: 'fujisan',
-    categories: ['Objects & Decorations', 'Traditional Japanese Origami'], difficulty: 'Beginner', minutes: 12,
-    paper: { size: '20 × 20 cm, 15 × 15 cm and a 10 × 20 cm strip', sheets: 3, note: 'Blue paper, white on the reverse, for the mountain; red for the sun' },
-    tone: ['#4d6178', '#f1ece0'], sheets: layers(['#a8482f', '#d9a08a'], ['#4d6178', '#f1ece0'], ['#2f3b45', '#66737c']), added: '2027-01-01',
-    intro: 'One sheet makes the mountain and its snow together. Behind it a pleated sun, before it a dark line of hills.',
-    build(s) {
-      const sun = fan({ n: 40, from: 0, to: 360 });
-      fanPiece(s, `For the sun, ${STRIP}`, 'Open the pleats all the way round and join the ends into a disc.', sun, 'sun');
-      s.paper('diamond', true);
-      s.step('For the mountain, blue side up, fold the bottom corner up behind to the top corner.', (q) => q.mountain(H, [0, -1]));
-      s.step('Fold the top point of the front layer down. The white reverse is the snow.', (q) => q.valley(horizontal(0.62), [0, 1], { grab: { at: [0.01, 0.9] } }));
-      s.step('Fold the remaining point behind, level with the summit.', (q) => q.mountain(horizontal(0.62), [0, 1], { grab: { at: [0.01, 0.9] } }));
-      s.step('Fold the corner of the snow back up, leaving a soft band.', (q) => q.valley(horizontal(0.4), [0, 0.26], { grab: { at: [0.005, 0.3] } }));
-      s.keep('fuji');
-      s.paper('diamond');
-      s.step('For the hills, fold a smaller sheet corner to corner.', (q) => q.valley(H, [0, -1]));
-      s.step('Fold the top point behind along a slanting line.', (q) => q.mountain(through(0.1, 0.54, -12), [0, 0.95]));
-      s.keep('hills');
-      s.step('Stand the mountain before the sun, and the hills before the mountain.', (q) => assemble(q, { model: sun, x: 0.42, y: 0.52, k: 0.42 }, { model: q.recall('fuji'), k: 1.15 }, { model: q.recall('hills'), x: -0.38, y: 0, k: 0.72 }));
-    },
-  },
-  {
     id: 'folding-fan', name: 'Folding Fan', kanji: '扇子', reading: 'sensu',
     categories: ['Objects & Decorations', 'Traditional Japanese Origami'], difficulty: 'Beginner', minutes: 8,
     paper: { size: '30 × 10 cm', sheets: 1, note: 'Patterned paper with a contrasting reverse' },

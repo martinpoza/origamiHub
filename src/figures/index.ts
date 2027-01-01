@@ -4,9 +4,10 @@ import { advanced } from './advanced';
 import { fantasy } from './fantasy';
 import { gallery } from './gallery';
 import { intermediate } from './intermediate';
+import { single } from './single';
 import type { FigureDef, Folded } from './types';
 
-export const figures: FigureDef[] = [...gallery, ...fantasy, ...beginner, ...intermediate, ...advanced];
+export const figures: FigureDef[] = [...single, ...gallery, ...fantasy, ...beginner, ...intermediate, ...advanced];
 
 const cache = new Map<string, Folded>();
 /** folds a figure once and remembers every stage */

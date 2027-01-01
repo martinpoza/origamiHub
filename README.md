@@ -1,6 +1,6 @@
 # Origami: The Art of Folding
 
-A digital origami library that runs on your own computer. Browse 54 paper figures, from cranes and flowers to angels, dancers, a dragon and Icarus, open one, and follow an illustrated tutorial, one fold at a time.
+A digital origami library that runs on your own computer. Browse 68 paper figures, from cranes and flowers to angels, dancers, a dragon and Icarus, open one, and follow an illustrated tutorial, one fold at a time.
 
 ## Start
 
@@ -47,7 +47,7 @@ Stages that curve or stand up in space (spread pleats, assembled figures, the sh
 ```
 src/
   engine/       geometry, folding, 3D posing, tutorial language, SVG renderer
-  figures/      the 54 figures: text, metadata and folding sequences
+  figures/      the 68 figures: text, metadata and folding sequences
   components/   cards, tutorial reader, collection, legend, page shell
   pages/        home, figure, favorites, symbols, not found
   lib/          saved progress and figure helpers
