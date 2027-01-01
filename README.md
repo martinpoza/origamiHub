@@ -24,7 +24,7 @@ Then open <http://localhost:5757>. On Windows you can double-click `start-origam
 
 - **Collection**: search by name (English or Japanese reading), filter by category and difficulty, sort. Filters live in the address, so they can be bookmarked.
 - **Tutorials**: move with the buttons, the numbers, or the left and right arrow keys. *Watch the fold* animates the current step. *Full screen* leaves only the instructions. *Restart* returns to step one.
-- **Symbols**: explains the lines and arrows.
+- **Symbols**: explains the lines and arrows. Rest the pointer on an example (or tap it) to see the fold in 3D.
 - **Favorites**: your favorites, tutorials in progress, completed and recently viewed figures.
 
 Favorites and progress are stored in the browser's `localStorage`, under the address `localhost:5757`. Clearing the browser's site data erases them.

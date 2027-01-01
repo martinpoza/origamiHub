@@ -17,8 +17,7 @@ const usePlayback = (step: Step | undefined) => {
   const play = useCallback(() => {
     if (!step) return;
     cancelAnimationFrame(raf.current);
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const moves = still ? [] : step.motions, span = FOLD_MS + REST_MS, total = moves.length * span;
+    const moves = step.motions, span = FOLD_MS + REST_MS, total = moves.length * span;
     const start = performance.now();
     const tick = (now: number) => {
       const e = now - start;

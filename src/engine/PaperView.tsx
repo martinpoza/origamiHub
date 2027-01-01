@@ -147,7 +147,7 @@ const Marks = ({ marks, u, frame }: { marks: Mark[]; u: number; frame: Frame }) 
           <g key={i} transform={`translate(${x} ${y}) scale(${s / 10})`} fill="none" stroke={ACCENT} strokeWidth={1.25} strokeLinecap="round" strokeLinejoin="round">
             {m.kind === 'turn'
               ? <><path d="M-9 0C-5 -1 -1 -2 -1 -5.2C-1 -8.6 -6.6 -8.6 -6.6 -5.2C-6.6 -1.4 1 0 8 0" /><path d="M5 -2.6L8.4 0L5 2.6" /></>
-              : <g transform={m.deg > 0 ? 'scale(1 1)' : 'scale(-1 1)'}><path d="M6.4 -2.2A6.6 6.6 0 1 0 5.4 3.9" /><path d="M2.6 -3L6.6 -1.6L7.8 -5.6" /></g>}
+              : <g transform={m.deg > 0 ? 'scale(-1 1)' : 'scale(1 1)'}><path d="M6.4 -2.2A6.6 6.6 0 1 0 5.4 3.9" /><path d="M2.6 -3L6.6 -1.6L7.8 -5.6" /></g>}
           </g>
         );
       }
